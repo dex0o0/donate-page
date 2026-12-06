@@ -1,100 +1,498 @@
 :root {
-    --bg-color: #0d1117;
-    --card-bg: rgba(22, 27, 34, 0.8);
-    --text-color: #c9d1d9;
-    --accent-sol: #9945FF;
-    --accent-btc: #F7931A;
-    --accent-eth: #627EEA;
-    --border-color: #30363d;
+  --background: #080b14;
+  --surface: #111827;
+  --surface-light: #172033;
+  --text: #e5e7eb;
+  --muted: #8490a5;
+  --border: rgba(148, 163, 184, 0.13);
+
+  --purple: #a78bfa;
+  --solana: #9945ff;
+  --bitcoin: #f7931a;
+  --ethereum: #8297ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 20px;
-    box-sizing: border-box;
+  min-height: 100vh;
+  padding: 55px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.background-glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow-one {
+  background: #713cff;
+  top: -200px;
+  left: -150px;
+}
+
+.glow-two {
+  background: #087e8b;
+  bottom: -250px;
+  right: -150px;
 }
 
 .container {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 40px 30px;
-    max-width: 450px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+}
+
+/* Hero */
+
+.hero {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.avatar-wrapper {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 25px;
+  position: relative;
 }
 
 .avatar {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    border: 2px solid var(--border-color);
-    margin-bottom: 16px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(135deg, #a78bfa, #22d3ee) border-box;
+  box-shadow: 0 0 35px rgba(139, 92, 246, 0.25);
+}
+
+.online-indicator {
+  width: 17px;
+  height: 17px;
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 3px solid var(--background);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a78bfa;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #22c55e;
 }
 
 h1 {
-    font-size: 24px;
-    margin: 0 0 8px 0;
-    color: #f0f6fc;
+  font-size: clamp(32px, 7vw, 46px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 15px;
 }
 
-p {
-    font-size: 14px;
-    color: #8b949e;
-    margin-bottom: 30px;
-    line-height: 1.5;
+h1 span {
+  background: linear-gradient(100deg, #a78bfa, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
+
+.description {
+  max-width: 470px;
+  margin: 0 auto 25px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.github-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.github-link:hover {
+  border-color: var(--purple);
+  background: rgba(167, 139, 250, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Section */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-label {
+  color: var(--purple);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+  margin-top: 6px;
+}
+
+.wallet-icon {
+  font-size: 27px;
+  color: var(--purple);
+}
+
+/* Cards */
 
 .crypto-card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-    text-align: left;
-    transition: transform 0.2s, border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  margin-bottom: 17px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(23, 32, 51, 0.95),
+    rgba(13, 19, 33, 0.95)
+  );
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: 0.25s ease;
 }
 
 .crypto-card:hover {
-    transform: translateY(-2px);
+  transform: translateY(-4px);
 }
 
-.solana:hover { border-color: var(--accent-sol); }
-.bitcoin:hover { border-color: var(--accent-btc); }
-.ethereum:hover { border-color: var(--accent-eth); }
+.solana:hover {
+  border-color: rgba(153, 69, 255, 0.65);
+  box-shadow: 0 12px 35px rgba(153, 69, 255, 0.08);
+}
 
-.crypto-header {
-    display: flex;
-    justify-content: space-between;
+.bitcoin:hover {
+  border-color: rgba(247, 147, 26, 0.65);
+  box-shadow: 0 12px 35px rgba(247, 147, 26, 0.08);
+}
+
+.ethereum:hover {
+  border-color: rgba(130, 151, 255, 0.65);
+  box-shadow: 0 12px 35px rgba(130, 151, 255, 0.08);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.coin-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.coin-logo {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.sol-logo {
+  color: #c084fc;
+  background: rgba(153, 69, 255, 0.13);
+}
+
+.btc-logo {
+  color: var(--bitcoin);
+  background: rgba(247, 147, 26, 0.13);
+}
+
+.eth-logo {
+  color: var(--ethereum);
+  background: rgba(130, 151, 255, 0.13);
+}
+
+.coin-info h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.coin-info span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.network-tag {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+}
+
+/* QR */
+
+.qr-wrapper {
+  width: 160px;
+  height: 160px;
+  padding: 5px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.qr-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.address-label {
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.address-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.address {
+  flex: 1;
+  min-width: 0;
+  color: #b9c3d5;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 7px;
+  background: rgba(167, 139, 250, 0.1);
+  color: #c4b5fd;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(167, 139, 250, 0.2);
+}
+
+.copy-btn.copied {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.1);
+}
+
+/* Notice */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 15px;
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: 10px;
+}
+
+.notice > span {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.notice p {
+  color: #a9a08c;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* Footer */
+
+footer {
+  margin-top: 45px;
+  text-align: center;
+}
+
+.thanks {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.thanks span {
+  color: #c4b5fd;
+}
+
+.footer-line {
+  height: 1px;
+  margin: 25px 0;
+  background: var(--border);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #647084;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.footer-bottom a {
+  color: #8490a5;
+  text-decoration: none;
+}
+
+.footer-bottom a span {
+  color: #f472b6;
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  padding: 12px 20px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 9px;
+  background: #1b2032;
+  color: #ddd6fe;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s ease;
+  z-index: 10;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  body {
+    padding: 35px 14px;
+  }
+
+  .hero {
+    margin-bottom: 40px;
+  }
+
+  .crypto-card {
+    padding: 17px;
+  }
+
+  .address-row {
+    align-items: flex-start;
+  }
+
+  .address {
+    font-size: 10px;
+  }
+
+  .copy-btn {
+    padding: 8px 10px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
     align-items: center;
-    font-weight: bold;
-    font-size: 16px;
-    margin-bottom: 8px;
-    color: #f0f6fc;
+  }
 }
 
-.address-box {
-    background: #161b22;
-    padding: 10px;
-    border-radius: 6px;
-    font-family: monospace;
-    font-size: 12px;
-    word-break: break-all;
-    border: 1px solid #21262d;
-    color: #8b949e;
-}
-
-.footer {
-    margin-top: 30px;
-    font-size: 12px;
-    color: #8b949e;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

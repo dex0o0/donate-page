@@ -1,50 +1,256 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support dex0o0</title>
+
+    <title>Support dex0o0 | Open Source Developer</title>
+    <meta name="description" content="Support dex0o0 and help build useful open-source tools with Rust and Linux.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="./index.css">
 </head>
+
 <body>
 
-<div class="container">
-    <!-- عکس پروفایل گیت‌هابت رو می‌تونی اینجا بذاری -->
-    <img src="https://github.com/dex0o0.png" alt="Avatar" class="avatar">
-    <h1>Support My Projects</h1>
-    <p>If you enjoy using AEON or my bash tools, consider buying me a coffee! 🦀</p>
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
 
-    <!-- ولت سولانا -->
-    <div class="crypto-card solana">
-        <div class="crypto-header">
-            <span>Solana (SOL)</span>
-            <span style="color: var(--accent-sol);">●</span>
+<main class="container">
+
+    <header class="hero">
+
+        <div class="avatar-wrapper">
+            <img
+                src="https://github.com/dex0o0.png"
+                alt="dex0o0 profile"
+                class="avatar"
+            >
+            <span class="online-indicator"></span>
         </div>
-        <div class="address-box">EkzD3WRbZZJdmJGmMg5vLrz65AVosnX7YqLUDB1WkS3X</div>
-    </div>
 
-    <!-- ولت بیت‌کوین -->
-    <div class="crypto-card bitcoin">
-        <div class="crypto-header">
-            <span>Bitcoin (BTC)</span>
-            <span style="color: var(--accent-btc);">●</span>
+        <div class="eyebrow">
+            <span class="status-dot"></span>
+            OPEN SOURCE DEVELOPER
         </div>
-        <div class="address-box">bc1qudt4f43uasaqhkscnatnqmjvawu95cmxsvss35</div>
-    </div>
 
-    <!-- ولت اتریوم -->
-    <div class="crypto-card ethereum">
-        <div class="crypto-header">
-            <span>Ethereum (ETH)</span>
-            <span style="color: var(--accent-eth);">●</span>
+        <h1>Support <span>dex0o0</span></h1>
+
+        <p class="description">
+            Building useful tools with Rust and Linux.
+            Your support helps me keep creating, experimenting,
+            and contributing to open-source software.
+        </p>
+
+        <a
+            href="https://github.com/dex0o0"
+            class="github-link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.28-2.6 5.22-5.08 5.5.4.35.76 1.02.76 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+            </svg>
+            Explore my projects
+        </a>
+
+    </header>
+
+    <section class="donation-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">CONTRIBUTE</span>
+                <h2>Choose your network</h2>
+            </div>
+
+            <span class="wallet-icon">↗</span>
         </div>
-        <div class="address-box">0x54FB666d64a32E4DC44387451af0b1C97e36A913</div>
+
+        <!-- Solana -->
+        <article class="crypto-card solana">
+
+            <div class="card-top">
+                <div class="coin-info">
+                    <div class="coin-logo sol-logo">◎</div>
+                    <div>
+                        <h3>Solana</h3>
+                        <span>SOL · Solana Network</span>
+                    </div>
+                </div>
+
+                <span class="network-tag">SOL</span>
+            </div>
+
+            <div class="qr-wrapper">
+                <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=EkzD3WRbZZJdmJGmMg5vLrz65AVosnX7YqLUDB1WkS3X"
+                    alt="Solana wallet QR code"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="address-label">WALLET ADDRESS</div>
+
+            <div class="address-row">
+                <code class="address">EkzD3WRbZZJdmJGmMg5vLrz65AVosnX7YqLUDB1WkS3X</code>
+
+                <button class="copy-btn" data-copy="EkzD3WRbZZJdmJGmMg5vLrz65AVosnX7YqLUDB1WkS3X" aria-label="Copy Solana address">
+                    Copy
+                </button>
+            </div>
+
+        </article>
+
+        <!-- Bitcoin -->
+        <article class="crypto-card bitcoin">
+
+            <div class="card-top">
+                <div class="coin-info">
+                    <div class="coin-logo btc-logo">₿</div>
+                    <div>
+                        <h3>Bitcoin</h3>
+                        <span>BTC · Bitcoin Network</span>
+                    </div>
+                </div>
+
+                <span class="network-tag">BTC</span>
+            </div>
+
+            <div class="qr-wrapper">
+                <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=bc1qudt4f43uasaqhkscnatnqmjvawu95cmxsvss35"
+                    alt="Bitcoin wallet QR code"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="address-label">WALLET ADDRESS</div>
+
+            <div class="address-row">
+                <code class="address">bc1qudt4f43uasaqhkscnatnqmjvawu95cmxsvss35</code>
+
+                <button class="copy-btn" data-copy="bc1qudt4f43uasaqhkscnatnqmjvawu95cmxsvss35" aria-label="Copy Bitcoin address">
+                    Copy
+                </button>
+            </div>
+
+        </article>
+
+        <!-- Ethereum -->
+        <article class="crypto-card ethereum">
+
+            <div class="card-top">
+                <div class="coin-info">
+                    <div class="coin-logo eth-logo">◆</div>
+                    <div>
+                        <h3>Ethereum</h3>
+                        <span>ETH · Ethereum Network</span>
+                    </div>
+                </div>
+
+                <span class="network-tag">ETH</span>
+            </div>
+
+            <div class="qr-wrapper">
+                <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=0x54FB666d64a32E4DC44387451af0b1C97e36A913"
+                    alt="Ethereum wallet QR code"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="address-label">WALLET ADDRESS</div>
+
+            <div class="address-row">
+                <code class="address">0x54FB666d64a32E4DC44387451af0b1C97e36A913</code>
+
+                <button class="copy-btn" data-copy="0x54FB666d64a32E4DC44387451af0b1C97e36A913" aria-label="Copy Ethereum address">
+                    Copy
+                </button>
+            </div>
+
+        </article>
+
+    </section>
+
+    <div class="notice">
+        <span>!</span>
+        <p>
+            Always double-check the wallet address and network before sending.
+            Sending assets through an unsupported network may result in permanent loss.
+        </p>
     </div>
 
-    <div class="footer">
-        Thank you for supporting open-source software!
-    </div>
+    <footer>
+
+        <p class="thanks">
+            Every contribution makes a difference.
+            <span>Thank you!</span>
+        </p>
+
+        <div class="footer-line"></div>
+
+        <div class="footer-bottom">
+            <span>© 2026 dex0o0</span>
+
+            <a href="https://github.com/dex0o0" target="_blank" rel="noopener noreferrer">
+                MADE WITH <span>♥</span> AND RUST
+            </a>
+        </div>
+
+    </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+    Address copied!
 </div>
+
+<script>
+    const copyButtons = document.querySelectorAll(".copy-btn");
+    const toast = document.getElementById("toast");
+
+    let toastTimeout;
+
+    copyButtons.forEach(button => {
+        button.addEventListener("click", async () => {
+            const address = button.dataset.copy;
+
+            try {
+                await navigator.clipboard.writeText(address);
+
+                button.textContent = "Copied!";
+                button.classList.add("copied");
+
+                toast.textContent = "Wallet address copied!";
+                toast.classList.add("show");
+
+                clearTimeout(toastTimeout);
+
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove("show");
+                    button.textContent = "Copy";
+                    button.classList.remove("copied");
+                }, 1800);
+
+            } catch (error) {
+                toast.textContent = "Could not copy address.";
+                toast.classList.add("show");
+
+                clearTimeout(toastTimeout);
+
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 1800);
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
